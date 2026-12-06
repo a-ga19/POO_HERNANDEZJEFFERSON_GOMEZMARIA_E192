@@ -1,0 +1,6 @@
+Coloca en esta carpeta el conector JDBC de MySQL con el nombre exacto:
+
+    mysql-connector-j.jar
+
+(Descargalo en https://dev.mysql.com/downloads/connector/j/ -> "Platform Independent" -> ZIP.
+Dentro del ZIP esta el archivo mysql-connector-j-9.x.x.jar; copialo aqui y renombralo.)

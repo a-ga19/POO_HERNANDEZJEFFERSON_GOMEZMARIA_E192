@@ -1,0 +1,42 @@
+SISTEMA DE GESTION DE UNA FUNDACION  (Java Swing + MySQL + JDBC)
+
+Aplicacion de escritorio para administrar Empleados, Colaboradores y Beneficiarios,
+con inicio de sesion (login). Arquitectura MVC con capa DAO.
+
+REQUISITOS
+- JDK 21 o superior y NetBeans
+- MySQL Server 8.0.16 o superior (con MySQL Workbench)  -> la BD corre en el mismo PC (localhost)
+
+PASOS PARA EJECUTAR
+1. Base de datos: abre MySQL Workbench, conectate, abre sql/fundacion.sql y
+   ejecutalo completo (icono del rayo). Crea la base "fundacion" con 5 tablas:
+   persona, empleado, colaborador, beneficiario y usuario.
+   (Si ya tenias la base con datos y solo falta el login, ejecuta sql/usuario.sql.)
+2. Conector: el proyecto trae lib/mysql-connector-j.jar. Si NetBeans lo marca
+   como "Missing" en Libraries: clic derecho en Libraries > Add JAR/Folder >
+   lib/mysql-connector-j.jar.
+3. Usuario y clave de MySQL: en src/dao/ConexionBD.java vienen root / root.
+   Cambialos si tu MySQL usa otros.
+4. En NetBeans: File > Open Project, elige esta carpeta y presiona F6 (Run).
+5. Inicia sesion con:   usuario: admin    contrasena: admin123
+6. Menu: Inicio, Empleados, Colaboradores, Beneficiarios, Cerrar sesion, Salir.
+
+REGLAS DE NEGOCIO
+- Colaborador: maximo 25 horas al mes; bonificacion = horas x 55.000.
+- Beneficiario: maximo 5 ayudas al mes.
+- Empleado: horario "8-5 pm" o "2-11 pm".
+- Documento unico (5 a 20 digitos); una persona tiene un solo rol.
+- Las contrasenas se guardan como hash SHA-256, no en texto plano.
+
+SI NO CONECTA
+- Verifica que el servicio de MySQL este encendido.
+- Verifica usuario y clave en ConexionBD.java.
+- Verifica que ejecutaste sql/fundacion.sql.
+- Si el login dice que no pudo verificar el usuario: ejecuta sql/usuario.sql.
+
+ESTRUCTURA
+- src/modelo       Persona (abstracta), Empleado, Colaborador, Beneficiario, Usuario
+- src/vista        Ventanas y paneles Swing (VentanaLogin, VentanaPrincipal, ...)
+- src/controlador  Controlador (validaciones y reglas) y Funciones (contrato)
+- src/dao          ConexionBD (JDBC) y un DAO por entidad
+- sql/             fundacion.sql, usuario.sql, fundacion.dbml (diagrama ER)

@@ -1,0 +1,32 @@
+// Pegar en https://dbdiagram.io para ver el diagrama entidad-relación
+Table persona {
+  documento varchar(20) [pk]
+  nombre varchar(50) [not null]
+  apellido varchar(50) [not null]
+  edad int [not null]
+  direccion varchar(100) [not null]
+}
+
+Table empleado {
+  documento varchar(20) [pk, ref: - persona.documento]
+  salario decimal(12,2) [not null]
+  cargo varchar(50) [not null]
+  horario varchar(20) [not null, note: '8-5 pm o 2-11 pm']
+}
+
+Table colaborador {
+  documento varchar(20) [pk, ref: - persona.documento]
+  horas_mes int [not null, note: 'CHECK entre 0 y 25']
+  meta int [not null]
+}
+
+Table beneficiario {
+  documento varchar(20) [pk, ref: - persona.documento]
+  ayudas_mes int [not null, note: 'CHECK entre 0 y 5']
+}
+
+Table usuario {
+  usuario varchar(30) [pk]
+  clave_hash char(64) [not null, note: 'SHA-256 de la clave']
+  nombre varchar(60) [not null]
+}
